@@ -1,0 +1,58 @@
+models:
+  - name: job_postings
+    description: >
+      Cleaned job postings from the raw source, one row per posting.
+      Rows where the scraper recorded an error are excluded.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: Unique identifier of the job posting.
+      - name: job_title
+        description: Title of the job as listed in the posting.
+      - name: company_name
+        description: Name of the company offering the job.
+      - name: job_location
+        description: Location of the job as listed in the posting.
+      - name: job_via
+        description: Platform or site the posting was published through (e.g. LinkedIn, Indeed).
+      - name: job_posted_at
+        description: When the job was posted, as reported by the source.
+      - name: job_salary
+        description: Salary information listed in the posting, if any.
+      - name: job_schedule_type
+        description: Employment schedule type (e.g. Full-time, Part-time, Contractor).
+      - name: job_work_from_home
+        description: Whether the job allows working from home / remote.
+      - name: search_date
+        description: Date the search that returned this posting was run.
+      - name: search_term
+        description: Search term (role) used to find the posting, e.g. 'Data Analyst'.
+
+  - name: jobs_per_month
+    description: Number of job postings per month for each searched role.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Month of the search date (truncated to the first day of the month).
+      - name: role
+        description: Role searched for (the search_term from job_postings).
+      - name: postings
+        description: Number of job postings found for the role in that month.
+
+  - name: top_locations
+    description: Number of job postings per job location.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: Location of the job as listed in the posting.
+      - name: Num_postings
+        description: Number of job postings for the location.
