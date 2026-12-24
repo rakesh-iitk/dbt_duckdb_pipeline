@@ -1,0 +1,8 @@
+analytics:
+  target: production                  # default connection to use
+  outputs:
+    production:                  # another connection name
+      type: duckdb
+      path: ../data/catalog.duckdb   # catalog = test_catalog
+      schema: prod                         # schema  = prod
+      threads: 4

@@ -13,3 +13,7 @@ wheels/
 #Data
 data/
 *.duckdb
+
+
+#dbt-generated-files
+.user.yml
