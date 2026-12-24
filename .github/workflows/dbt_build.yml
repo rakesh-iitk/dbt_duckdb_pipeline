@@ -19,8 +19,16 @@ jobs:
       - run: uv run python scripts/download_data.py
       - run: uv run dbt build --profiles-dir ../ci
         working-directory: analytics
-      - run: |
-          gh release create warehouse --notes "Warehouse — auto-built by dbt" || true
+      - name: Publish warehouse release
+        run: |
+          BUILT_AT=$(date -u +'%Y-%m-%d %H:%M UTC')
+          DAY=$(date -u +'%Y-%m-%d')
+          NOTES="Auto-built by dbt on ${BUILT_AT} from commit ${GITHUB_SHA::7} (${GITHUB_EVENT_NAME})."
+
+          # Single "warehouse" release: each run overwrites the file and stamps the build date
+          gh release view warehouse >/dev/null 2>&1 || \
+            gh release create warehouse --title "Warehouse" --notes "$NOTES"
           gh release upload warehouse data/catalog.duckdb --clobber
+          gh release edit warehouse --title "Warehouse (latest: ${DAY})" --notes "$NOTES" --latest
         env:
           GH_TOKEN: ${{ github.token }}
