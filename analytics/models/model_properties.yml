@@ -12,6 +12,8 @@ models:
         description: Unique identifier of the job posting.
       - name: job_title
         description: Title of the job as listed in the posting.
+        data_tests:
+          - not_null
       - name: company_name
         description: Name of the company offering the job.
       - name: job_location
@@ -65,6 +67,9 @@ models:
         columns: true
     columns:
       - name: month
+        data_tests:
+          - unique
+          - not_null
         description: Year and month of the summary.
       - name: total_postings
         description: All postings that month (summed from jobs_per_month).
